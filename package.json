@@ -1,0 +1,21 @@
+{
+  "name": "design-patterns-playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,green \"npm run dev --workspace=@dp/server\" \"npm run dev --workspace=@dp/web\"",
+    "build": "npm run build --workspace=@dp/shared && npm run build --workspace=@dp/content && npm run build --workspace=@dp/server && npm run build --workspace=@dp/web",
+    "typecheck": "npm run typecheck --workspace=@dp/shared && npm run typecheck --workspace=@dp/content && npm run typecheck --workspace=@dp/server && npm run typecheck --workspace=@dp/web",
+    "test": "npm run test --workspace=@dp/shared && npm run test --workspace=@dp/content && npm run test --workspace=@dp/server",
+    "docker:build": "docker build -t dp-playground-runner:latest docker/runner"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
