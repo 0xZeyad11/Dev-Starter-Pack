@@ -100,7 +100,7 @@ function formatResultsSection(
   return lines.join('\n');
 }
 
-const JSON_REVIEW_INSTRUCTIONS = `## Output Format (For Importing Back Into PatternForge)
+const JSON_REVIEW_INSTRUCTIONS = `## Output Format (For Importing Back Into CoreCraft)
 
 Respond ONLY with valid JSON matching this exact schema (no extra prose outside the JSON block):
 

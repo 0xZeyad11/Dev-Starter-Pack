@@ -119,10 +119,10 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
   const svgHeight = accY - ROW_GAP + PAD_Y;
 
   return (
-    <div className="overflow-x-auto rounded border border-[#27272a] bg-[#0c0c0f] p-3">
-      <div className="mb-2 flex items-center justify-between text-[11px] text-zinc-400">
-        <span className="font-medium text-zinc-300">{diagram.title}</span>
-        <span className="font-mono text-[10px] text-zinc-500">UML Class Diagram</span>
+    <div className="overflow-x-auto rounded border border-cc-border bg-cc-well p-3">
+      <div className="mb-2 flex items-center justify-between text-xs text-cc-secondary">
+        <span className="font-semibold text-cc-heading">{diagram.title}</span>
+        <span className="font-mono text-[10px] text-cc-muted">UML Class Diagram</span>
       </div>
 
       <svg
@@ -140,7 +140,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
             markerHeight="10"
             orient="auto"
           >
-            <path d="M 1 1 L 11 6 L 1 11 z" fill="#0c0c0f" stroke="#93c5fd" strokeWidth="1.5" />
+            <path d="M 1 1 L 11 6 L 1 11 z" fill="var(--bg-well)" stroke="var(--accent)" strokeWidth="1.5" />
           </marker>
           <marker
             id="uml-open-arrow"
@@ -151,7 +151,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
             markerHeight="9"
             orient="auto"
           >
-            <path d="M 2 2 L 10 6 L 2 10" fill="none" stroke="#a1a1aa" strokeWidth="1.5" />
+            <path d="M 2 2 L 10 6 L 2 10" fill="none" stroke="var(--text-secondary)" strokeWidth="1.5" />
           </marker>
           <marker
             id="uml-agg-diamond"
@@ -162,7 +162,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
             markerHeight="10"
             orient="auto"
           >
-            <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#0c0c0f" stroke="#a1a1aa" strokeWidth="1.3" />
+            <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="var(--bg-well)" stroke="var(--text-secondary)" strokeWidth="1.3" />
           </marker>
           <marker
             id="uml-comp-diamond"
@@ -173,7 +173,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
             markerHeight="10"
             orient="auto"
           >
-            <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="#a1a1aa" stroke="#a1a1aa" strokeWidth="1.3" />
+            <path d="M 1 5 L 7 1 L 13 5 L 7 9 z" fill="var(--text-secondary)" stroke="var(--text-secondary)" strokeWidth="1.3" />
           </marker>
         </defs>
 
@@ -201,7 +201,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                 <path
                   d={`M ${start.x} ${start.y} C ${start.x + 36} ${start.y - 20}, ${end.x + 20} ${end.y - 36}, ${end.x} ${end.y}`}
                   fill="none"
-                  stroke="#71717a"
+                  stroke="var(--border-control)"
                   strokeWidth="1.4"
                   markerEnd={style.markerEnd}
                 />
@@ -211,7 +211,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                   y1={start.y}
                   x2={end.x}
                   y2={end.y}
-                  stroke={rel.type === 'implements' || rel.type === 'extends' ? '#93c5fd' : '#71717a'}
+                  stroke={rel.type === 'implements' || rel.type === 'extends' ? 'var(--accent)' : 'var(--border-control)'}
                   strokeWidth="1.4"
                   strokeDasharray={style.dashed ? '5,4' : undefined}
                   markerStart={style.markerStart}
@@ -226,11 +226,11 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                     width={rel.label.length * 6.8 + 12}
                     height={14}
                     rx={2}
-                    fill="#0c0c0f"
+                    fill="var(--bg-well)"
                   />
                   <text
                     textAnchor="middle"
-                    fill="#a1a1aa"
+                    fill="var(--text-secondary)"
                     fontSize="10"
                     fontFamily="ui-monospace, monospace"
                   >
@@ -252,8 +252,8 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                 width={w}
                 height={h}
                 rx={4}
-                fill="#141418"
-                stroke={isInterface ? '#3b82f6' : isAbstract ? '#a855f7' : '#3f3f46'}
+                fill="var(--bg-surface)"
+                stroke={isInterface ? 'var(--accent)' : isAbstract ? 'var(--status-purple)' : 'var(--border-strong)'}
                 strokeWidth="1.2"
               />
               {node.stereotype && node.stereotype !== 'class' && (
@@ -261,7 +261,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                   x={w / 2}
                   y={13}
                   textAnchor="middle"
-                  fill={isInterface ? '#60a5fa' : '#c084fc'}
+                  fill={isInterface ? 'var(--accent)' : 'var(--status-purple)'}
                   fontSize="9.5"
                   fontFamily="ui-monospace, monospace"
                 >
@@ -272,7 +272,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                 x={w / 2}
                 y={node.stereotype && node.stereotype !== 'class' ? 28 : 23}
                 textAnchor="middle"
-                fill="#f4f4f5"
+                fill="var(--text-heading)"
                 fontSize="12"
                 fontWeight="600"
                 fontStyle={isAbstract ? 'italic' : 'normal'}
@@ -280,10 +280,10 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                 {node.name}
               </text>
 
-              <line x1={0} y1={HEADER_H} x2={w} y2={HEADER_H} stroke="#27272a" strokeWidth="1" />
+              <line x1={0} y1={HEADER_H} x2={w} y2={HEADER_H} stroke="var(--border-subtle)" strokeWidth="1" />
 
               {node.attributes.length === 0 ? (
-                <text x={8} y={HEADER_H + 15} fill="#52525b" fontSize="10" fontFamily="monospace">
+                <text x={8} y={HEADER_H + 15} fill="var(--text-muted)" fontSize="10" fontFamily="monospace">
                   (none)
                 </text>
               ) : (
@@ -292,7 +292,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                     key={i}
                     x={8}
                     y={HEADER_H + 15 + i * LINE_H}
-                    fill="#a1a1aa"
+                    fill="var(--text-secondary)"
                     fontSize="10.5"
                     fontFamily="ui-monospace, monospace"
                   >
@@ -306,7 +306,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                 y1={HEADER_H + attrH}
                 x2={w}
                 y2={HEADER_H + attrH}
-                stroke="#27272a"
+                stroke="var(--border-subtle)"
                 strokeWidth="1"
               />
 
@@ -315,7 +315,7 @@ export function UmlClassDiagram({ diagram }: { diagram: UmlDiagramSpec }) {
                   key={i}
                   x={8}
                   y={HEADER_H + attrH + 15 + i * LINE_H}
-                  fill="#e4e4e7"
+                  fill="var(--text-primary)"
                   fontSize="10.5"
                   fontFamily="ui-monospace, monospace"
                 >

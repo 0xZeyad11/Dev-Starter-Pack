@@ -9,19 +9,25 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
-  default: 'bg-blue-600 text-white hover:bg-blue-500 border border-blue-500/40',
-  secondary: 'bg-[#18181b] text-zinc-100 hover:bg-zinc-800 border border-[#27272a]',
-  outline: 'bg-transparent text-zinc-200 hover:bg-zinc-900 border border-[#27272a]',
-  ghost: 'bg-transparent text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent',
-  destructive: 'bg-red-950/70 text-red-200 hover:bg-red-900/70 border border-red-800/60',
-  success: 'bg-emerald-600 text-white hover:bg-emerald-500 border border-emerald-500/40',
+  default:
+    'bg-cc-accent text-cc-accent-ink hover:bg-cc-accent-hover active:bg-cc-accent-active border border-cc-accent font-semibold shadow-sm',
+  secondary:
+    'bg-cc-elevated text-cc-heading hover:bg-cc-border active:bg-cc-surface border border-cc-border-control',
+  outline:
+    'bg-transparent text-cc-primary hover:bg-cc-elevated hover:text-cc-heading active:bg-cc-surface border border-cc-border-control',
+  ghost:
+    'bg-transparent text-cc-primary hover:bg-cc-elevated hover:text-cc-heading active:bg-cc-surface border border-transparent',
+  destructive:
+    'bg-cc-tint-danger text-cc-danger hover:bg-cc-tint-danger-hover active:bg-cc-tint-danger border border-cc-danger/60',
+  success:
+    'bg-cc-pass text-cc-accent-ink hover:bg-cc-pass-hover active:bg-cc-pass-active border border-cc-pass font-semibold',
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps['size']>, string> = {
-  default: 'h-8 px-3 py-1.5 text-xs',
-  sm: 'h-7 px-2.5 text-xs',
-  lg: 'h-9 px-4 text-sm',
-  icon: 'h-8 w-8 p-0',
+  default: 'min-h-[44px] sm:min-h-0 sm:h-9 px-3.5 py-2 sm:py-1.5 text-xs',
+  sm: 'min-h-[44px] sm:min-h-0 sm:h-8 px-3 py-1.5 sm:py-1 text-xs',
+  lg: 'min-h-[44px] px-4 py-2 text-sm',
+  icon: 'h-11 w-11 sm:h-8 sm:w-8 p-0',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -31,7 +37,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <Comp
         ref={ref}
         className={cn(
-          'inline-flex items-center justify-center gap-1.5 rounded font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+          'inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-all duration-150 hover:-translate-y-px hover:shadow-sm disabled:pointer-events-none disabled:transform-none disabled:opacity-50',
           variantClasses[variant],
           sizeClasses[size],
           className,

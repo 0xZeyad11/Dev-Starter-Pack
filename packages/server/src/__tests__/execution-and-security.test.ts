@@ -37,8 +37,21 @@ describe('Layer 1: Execution Isolation & Security', () => {
     expect(args).toContain('--cpus=0.5');
     expect(args).toContain('--memory=256m');
     expect(args).toContain('--pids-limit=64');
+    expect(args).toContain('--tmpfs=/tmp:rw,nosuid,nodev,noexec,size=64m');
     expect(args.join(' ')).toContain('target=/workspace,readonly');
     expect(args.join(' ')).not.toContain('docker.sock');
+
+    const cppRun = buildDockerRunArgs(
+      {
+        jobId: '1234567890abcdef',
+        jobDir: '/tmp/dp-job-cpp',
+        phase: 'visible',
+        language: 'cpp',
+        timeoutMs: 15000,
+      },
+      { imageName: 'dp-playground-runner:latest' },
+    );
+    expect(cppRun.args).toContain('--tmpfs=/tmp:rw,nosuid,nodev,exec,size=64m');
   });
 
   it('fails behavioral tests on unedited starter files', async () => {

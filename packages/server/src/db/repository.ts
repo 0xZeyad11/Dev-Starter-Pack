@@ -81,6 +81,10 @@ const AI_SETTINGS_KEY = 'ai_provider_config';
 export class PlaygroundRepository {
   constructor(private readonly db: DatabaseSync) {}
 
+  getDatabase(): DatabaseSync {
+    return this.db;
+  }
+
   saveAttempt(input: {
     challengeId: string;
     mode: 'run' | 'submit';
@@ -498,7 +502,12 @@ export class PlaygroundRepository {
       provider: input.provider,
       baseUrl: input.baseUrl?.trim() || undefined,
       model: input.model.trim(),
-      apiKey: input.apiKey !== undefined ? input.apiKey.trim() || undefined : existing?.apiKey,
+      apiKey:
+        input.apiKey !== undefined
+          ? input.apiKey.trim() || undefined
+          : existing?.provider === input.provider
+            ? existing.apiKey
+            : undefined,
     };
 
     const updatedAt = new Date().toISOString();

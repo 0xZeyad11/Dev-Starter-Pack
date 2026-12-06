@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels';
-import { Check, ClipboardCopy, Keyboard, MessageSquareCode, Play, RotateCcw, Send, Sparkles } from 'lucide-react';
+import { Check, ClipboardCopy, Keyboard, MessageSquare, MessageSquareCode, Play, RotateCcw, Send } from 'lucide-react';
 import {
   formatChallengeForChatAi,
   type AiReviewRecord,
@@ -151,6 +151,27 @@ export function PlaygroundPage() {
     return new Set(starter.map((f) => f.path));
   }, [challenge, language]);
 
+  const visibleTestFile = useMemo<ChallengeFile | null>(() => {
+    if (!challenge) return null;
+    if (language === 'cpp' && challenge.cpp) {
+      return {
+        path: 'tests/visible.test.cpp',
+        content: challenge.cpp.visibleTests,
+        readOnly: true,
+      };
+    }
+    return {
+      path: 'tests/visible.test.ts',
+      content: challenge.visibleTests,
+      readOnly: true,
+    };
+  }, [challenge, language]);
+
+  const editorFiles = useMemo(
+    () => (visibleTestFile ? [...files, visibleTestFile] : files),
+    [files, visibleTestFile],
+  );
+
   const scheduleDraftSave = (
     nextFiles: ChallengeFile[],
     targetLang: SupportedLanguage = language,
@@ -281,7 +302,7 @@ export function PlaygroundPage() {
   };
 
   const handleJump = (file: string, line: number, column: number) => {
-    if (files.some((f) => f.path === file)) {
+    if (editorFiles.some((f) => f.path === file)) {
       setActiveFile(file);
       setJumpTarget({ file, line, column, nonce: Date.now() });
     }
@@ -353,28 +374,28 @@ export function PlaygroundPage() {
 
   if (loadError) {
     return (
-      <div className="p-6 text-xs text-red-400">
+      <div className="p-6 text-sm text-cc-danger" role="alert">
         {loadError}
       </div>
     );
   }
 
   if (!challenge) {
-    return <div className="p-6 text-xs text-zinc-500">Loading challenge workspace...</div>;
+    return <div className="p-6 text-sm text-cc-muted" role="status">Loading challenge workspace...</div>;
   }
 
   return (
     <div className="flex h-full flex-col">
       {/* Top IDE Toolbar */}
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-[#27272a] bg-[#0e0e11] px-3">
-        <div className="flex items-center gap-3 text-xs">
-          <span className="font-semibold text-zinc-100">{challenge.title}</span>
-          <span className="font-mono text-[11px] text-zinc-500">
+      <div className="flex min-h-10 flex-wrap shrink-0 items-center justify-between gap-2 border-b border-cc-border bg-cc-surface px-3 py-1">
+        <div className="flex items-center gap-3 text-sm">
+          <span className="font-bold text-cc-heading">{challenge.title}</span>
+          <span className="font-mono text-xs text-cc-muted">
             {draftState === 'saving' ? (
               'Saving draft...'
             ) : draftState === 'saved' ? (
-              <span className="inline-flex items-center gap-1 text-emerald-400">
-                <Check className="h-3 w-3" /> Saved
+              <span className="inline-flex items-center gap-1 text-cc-pass">
+                <Check className="h-3.5 w-3.5" /> Saved
               </span>
             ) : null}
           </span>
@@ -383,17 +404,17 @@ export function PlaygroundPage() {
         <div className="flex items-center gap-2">
           {challenge.cpp && (
             <div
-              className="flex items-center rounded border border-[#27272a] bg-[#09090b] p-0.5 text-[11px]"
+              className="flex items-center rounded border border-cc-border-strong bg-cc-well p-0.5 text-xs"
               role="group"
               aria-label="Solution Language"
             >
               <button
                 type="button"
                 onClick={() => handleSwitchLanguage('typescript')}
-                className={`rounded px-2 py-0.5 font-mono transition-colors cursor-pointer ${
+                className={`rounded px-2.5 py-0.5 font-mono transition-colors cursor-pointer ${
                   language === 'typescript'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-cc-accent font-semibold text-cc-accent-ink'
+                    : 'text-cc-secondary hover:text-cc-heading'
                 }`}
               >
                 TypeScript
@@ -401,10 +422,10 @@ export function PlaygroundPage() {
               <button
                 type="button"
                 onClick={() => handleSwitchLanguage('cpp')}
-                className={`rounded px-2 py-0.5 font-mono transition-colors cursor-pointer ${
+                className={`rounded px-2.5 py-0.5 font-mono transition-colors cursor-pointer ${
                   language === 'cpp'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-cc-accent font-semibold text-cc-accent-ink'
+                    : 'text-cc-secondary hover:text-cc-heading'
                 }`}
               >
                 C++20
@@ -459,13 +480,14 @@ export function PlaygroundPage() {
           <Button
             size="sm"
             variant="outline"
+            aria-label="Open Chat AI export and import dialog"
             onClick={() => {
               setChatDialogTab('export');
               setChatDialogOpen(true);
             }}
             title="Preview prompt format or paste Chat AI JSON review back"
           >
-            <MessageSquareCode className="h-3.5 w-3.5" />
+            <MessageSquareCode className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
           {aiConfigured && (
             <Button
@@ -475,7 +497,7 @@ export function PlaygroundPage() {
               disabled={reviewing}
               title="Run configured API AI Architectural Review"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
               {reviewing ? 'Reviewing...' : 'AI Review'}
             </Button>
           )}
@@ -489,7 +511,7 @@ export function PlaygroundPage() {
             <ProblemPane challenge={challenge} pattern={pattern} note={note} language={language} />
           </Panel>
 
-          <PanelResizeHandle className="w-1 bg-[#27272a] transition-colors hover:bg-blue-500" />
+          <PanelResizeHandle className="w-1 bg-cc-border transition-colors hover:bg-cc-accent" />
 
           <Panel defaultSize={64} minSize={35}>
             <PanelGroup direction="vertical">
@@ -497,6 +519,7 @@ export function PlaygroundPage() {
                 <div className="flex h-full">
                   <FileExplorer
                     files={files}
+                    testFiles={visibleTestFile ? [visibleTestFile] : []}
                     activeFile={activeFile}
                     starterPaths={starterPaths}
                     language={language}
@@ -505,7 +528,7 @@ export function PlaygroundPage() {
                     onDeleteFile={handleDeleteFile}
                   />
                   <CodeEditorPane
-                    files={files}
+                    files={editorFiles}
                     activeFile={activeFile}
                     jumpTarget={jumpTarget}
                     vimMode={prefs.vimMode}
@@ -517,7 +540,7 @@ export function PlaygroundPage() {
                 </div>
               </Panel>
 
-              <PanelResizeHandle className="h-1 bg-[#27272a] transition-colors hover:bg-blue-500" />
+              <PanelResizeHandle className="h-1 bg-cc-border transition-colors hover:bg-cc-accent" />
 
               <Panel defaultSize={38} minSize={20}>
                 <ResultsPane
@@ -532,6 +555,13 @@ export function PlaygroundPage() {
                   aiConfigured={aiConfigured}
                   reviewing={reviewing}
                   reviewError={reviewError}
+                  visibleTestsCode={visibleTestFile?.content ?? ''}
+                  visibleTestPath={visibleTestFile?.path ?? ''}
+                  onInspectVisibleTests={() => {
+                    if (visibleTestFile) {
+                      setActiveFile(visibleTestFile.path);
+                    }
+                  }}
                   onRequestReview={handleRequestReview}
                   onOpenChatExport={() => {
                     setChatDialogTab('export');
@@ -573,7 +603,7 @@ export function PlaygroundPage() {
           <DialogTitle>
             Reset {language === 'cpp' ? 'C++20' : 'TypeScript'} Starter Code?
           </DialogTitle>
-          <p className="mt-2 text-xs text-zinc-400">
+          <p className="mt-2 text-sm text-cc-secondary">
             This restores the original {language === 'cpp' ? 'C++20' : 'TypeScript'} starter
             files and clears your unsaved {language === 'cpp' ? 'C++20' : 'TypeScript'} draft for
             this challenge. Your other language draft and previous submitted attempts remain

@@ -10,7 +10,7 @@
     "dev": "concurrently -n server,web -c cyan,green \"npm run dev --workspace=@dp/server\" \"npm run dev --workspace=@dp/web\"",
     "build": "npm run build --workspace=@dp/shared && npm run build --workspace=@dp/content && npm run build --workspace=@dp/server && npm run build --workspace=@dp/web",
     "typecheck": "npm run typecheck --workspace=@dp/shared && npm run typecheck --workspace=@dp/content && npm run typecheck --workspace=@dp/server && npm run typecheck --workspace=@dp/web",
-    "test": "npm run test --workspace=@dp/shared && npm run test --workspace=@dp/content && npm run test --workspace=@dp/server",
+    "test": "npm run test --workspace=@dp/shared && npm run test --workspace=@dp/content && npm run test --workspace=@dp/server && npm run test --workspace=@dp/web",
     "docker:build": "docker build -t dp-playground-runner:latest docker/runner"
   },
   "devDependencies": {

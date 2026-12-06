@@ -6,3 +6,4 @@ export * from './schemas/ai-review.js';
 export * from './schemas/progress.js';
 export * from './sanitize.js';
 export * from './chat-export.js';
+export * from './system-design/index.js';

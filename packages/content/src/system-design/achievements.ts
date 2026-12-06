@@ -1,0 +1,68 @@
+import type { SdAchievementDefinition } from '@dp/shared';
+
+export const SD_ACHIEVEMENTS: readonly SdAchievementDefinition[] = [
+  {
+    id: 'first-lesson',
+    title: 'First Blueprint',
+    description: 'Completed your first System Design foundation lesson.',
+    criteriaText: 'Complete any 1 System Design lesson.',
+    category: 'milestone',
+    xpBonus: 25,
+  },
+  {
+    id: 'first-challenge',
+    title: 'First Trade-Off Solved',
+    description: 'Passed your first System Design engineering challenge.',
+    criteriaText: 'Pass any 1 System Design challenge.',
+    category: 'milestone',
+    xpBonus: 30,
+  },
+  {
+    id: 'estimation-ace',
+    title: 'Back-of-the-Envelope Ace',
+    description: 'Demonstrated quantitative capacity estimation skills under realistic tolerances.',
+    criteriaText: 'Pass 2 capacity-estimation challenges.',
+    category: 'precision',
+    xpBonus: 50,
+  },
+  {
+    id: 'fault-hunter',
+    title: 'Fault Hunter',
+    description: 'Diagnosed production incident telemetry and selected safe mitigations.',
+    criteriaText: 'Pass 2 failure-investigation challenges.',
+    category: 'resilience',
+    xpBonus: 50,
+  },
+  {
+    id: 'tradeoff-thinker',
+    title: 'Trade-Off Thinker',
+    description: 'Evaluated competing architectures with explicit rubric-backed reasoning.',
+    criteriaText: 'Pass 2 trade-off or scenario challenges.',
+    category: 'mastery',
+    xpBonus: 50,
+  },
+  {
+    id: 'review-disciplined',
+    title: 'Spaced Repetition Pro',
+    description: 'Revisited and passed a scheduled spaced-repetition review when due.',
+    criteriaText: 'Pass at least 1 due spaced-repetition review.',
+    category: 'resilience',
+    xpBonus: 40,
+  },
+  {
+    id: 'precision-streak',
+    title: 'Clean Signal',
+    description: 'Passed 5 distinct challenges on your record without skipping core fundamentals.',
+    criteriaText: 'Pass at least 5 distinct System Design challenges.',
+    category: 'precision',
+    xpBonus: 60,
+  },
+  {
+    id: 'world-1-architect',
+    title: 'Foundations Architect',
+    description: 'Completed all 8 World 1 tutorials and defeated the 10,000-User API Boss Challenge.',
+    criteriaText: 'Complete all 8 World 1 lessons and pass the World 1 Boss Challenge.',
+    category: 'mastery',
+    xpBonus: 150,
+  },
+] as const;

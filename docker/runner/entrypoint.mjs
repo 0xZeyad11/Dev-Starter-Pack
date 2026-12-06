@@ -314,6 +314,8 @@ async function runCppJob(startedAt) {
     return;
   }
 
+  await fs.chmod(binaryPath, 0o755).catch(() => {});
+
   const execRun = spawnSync(binaryPath, [], {
     cwd: JOB_DIR,
     encoding: 'utf8',

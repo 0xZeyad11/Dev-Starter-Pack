@@ -28,9 +28,12 @@ import {
   type AiProvider,
 } from './ai/provider.js';
 import { AiReviewService, AiReviewValidationError } from './ai/review-service.js';
+import { SdRepository } from './system-design/sd-repository.js';
+import { createSdRouter } from './system-design/sd-router.js';
 
 export interface AppDependencies {
   repo: PlaygroundRepository;
+  sdRepo?: SdRepository;
   executionService: ExecutionService;
   aiReviewService: AiReviewService;
   resolveAiProvider?: () => AiProvider;
@@ -405,6 +408,15 @@ export function createApp(deps: AppDependencies) {
     const saved = deps.repo.saveAiSettings(input);
     res.json(saved);
   });
+
+  const sdRepo = deps.sdRepo ?? new SdRepository(deps.repo.getDatabase());
+  app.use(
+    '/api/sd',
+    createSdRouter({
+      sdRepo,
+      getAiProvider,
+    }),
+  );
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof FileValidationError) {

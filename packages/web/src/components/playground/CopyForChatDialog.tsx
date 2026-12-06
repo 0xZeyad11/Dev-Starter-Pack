@@ -100,7 +100,7 @@ export function CopyForChatDialog({
     >
       <DialogContent className="max-w-2xl">
         <DialogTitle className="flex items-center gap-2">
-          <MessageSquareCode className="h-4 w-4 text-blue-400" />
+          <MessageSquareCode className="h-4 w-4 text-cc-accent" aria-hidden="true" />
           Review with Any Chat AI (No API Key Needed)
         </DialogTitle>
 
@@ -122,8 +122,8 @@ export function CopyForChatDialog({
                   onClick={() => setFormat('markdown')}
                   className={`rounded border px-2.5 py-1 text-xs cursor-pointer ${
                     format === 'markdown'
-                      ? 'border-blue-500/60 bg-blue-950/40 text-blue-200'
-                      : 'border-[#27272a] bg-[#09090b] text-zinc-400 hover:text-zinc-200'
+                      ? 'border-cc-accent/60 bg-cc-tint-info text-cc-heading font-semibold'
+                      : 'border-cc-border bg-cc-well text-cc-secondary hover:text-cc-heading'
                   }`}
                 >
                   Conversational Markdown
@@ -133,8 +133,8 @@ export function CopyForChatDialog({
                   onClick={() => setFormat('json-review')}
                   className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs cursor-pointer ${
                     format === 'json-review'
-                      ? 'border-blue-500/60 bg-blue-950/40 text-blue-200'
-                      : 'border-[#27272a] bg-[#09090b] text-zinc-400 hover:text-zinc-200'
+                      ? 'border-cc-accent/60 bg-cc-tint-info text-cc-heading font-semibold'
+                      : 'border-cc-border bg-cc-well text-cc-secondary hover:text-cc-heading'
                   }`}
                 >
                   <FileJson className="h-3 w-3" />
@@ -142,12 +142,12 @@ export function CopyForChatDialog({
                 </button>
               </div>
 
-              <label className="flex items-center gap-1.5 text-zinc-300 cursor-pointer">
+              <label className="flex items-center gap-1.5 text-cc-primary cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeTestResults}
                   onChange={(e) => setIncludeTestResults(e.target.checked)}
-                  className="accent-blue-500"
+                  className="accent-cc-accent"
                 />
                 Include test &amp; AST results
               </label>
@@ -156,11 +156,11 @@ export function CopyForChatDialog({
             <Textarea
               readOnly
               value={promptText}
-              className="min-h-[260px] font-mono text-[11px] leading-relaxed text-zinc-300"
+              className="min-h-[260px] font-mono text-xs leading-relaxed text-cc-primary"
             />
 
             <div className="flex items-center justify-between">
-              <span className="text-[11px] text-zinc-500">
+              <span className="text-xs text-cc-muted">
                 Includes {files.length} file(s), challenge requirements, and sanitized local evaluation.
               </span>
               <div className="flex items-center gap-2">
@@ -170,7 +170,7 @@ export function CopyForChatDialog({
                   </Button>
                 </DialogClose>
                 <Button size="sm" onClick={handleCopy}>
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-cc-pass" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? 'Copied to Clipboard' : 'Copy Prompt'}
                 </Button>
               </div>
@@ -179,12 +179,12 @@ export function CopyForChatDialog({
 
           <TabsContent value="import" className="mt-3 text-xs">
             <form onSubmit={handleImport} className="space-y-3">
-              <p className="text-zinc-400">
-                Use the <span className="font-medium text-zinc-200">Structured JSON</span> format in Step 1, paste your Chat AI&apos;s JSON reply below, and save it into your local review history.
+              <p className="text-cc-secondary">
+                Use the <span className="font-semibold text-cc-heading">Structured JSON</span> format in Step 1, paste your Chat AI&apos;s JSON reply below, and save it into your local review history.
               </p>
 
               <div>
-                <label className="mb-1 block text-zinc-400">Chat AI Label (optional)</label>
+                <label className="mb-1 block text-cc-secondary">Chat AI Label (optional)</label>
                 <Input
                   value={sourceLabel}
                   onChange={(e) => setSourceLabel(e.target.value)}
@@ -193,18 +193,18 @@ export function CopyForChatDialog({
               </div>
 
               <div>
-                <label className="mb-1 block text-zinc-400">Chat AI JSON Response</label>
+                <label className="mb-1 block text-cc-secondary">Chat AI JSON Response</label>
                 <Textarea
                   value={rawReply}
                   onChange={(e) => setRawReply(e.target.value)}
                   placeholder='Paste the ```json ... ``` response from your Chat AI here...'
-                  className="min-h-[200px] font-mono text-[11px]"
+                  className="min-h-[200px] font-mono text-xs"
                   required
                 />
               </div>
 
               {importError && (
-                <div className="rounded border border-red-900 bg-red-950/40 p-2 text-red-300">
+                <div className="rounded border border-cc-danger/50 bg-cc-tint-danger p-2.5 text-cc-danger">
                   {importError}
                 </div>
               )}

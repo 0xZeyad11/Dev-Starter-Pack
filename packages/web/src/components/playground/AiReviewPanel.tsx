@@ -5,11 +5,12 @@ import {
   ClipboardCopy,
   FileInput,
   Info,
-  Sparkles,
+  MessageSquare,
 } from 'lucide-react';
 import type { AiReviewRecord } from '@dp/shared';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
+import { MarkdownBlock, MarkdownInline, MarkdownListItem } from '../ui/markdown';
 
 export function AiReviewPanel({
   reviews,
@@ -31,23 +32,23 @@ export function AiReviewPanel({
   const latest = reviews[0];
 
   return (
-    <div className="space-y-3 p-3 text-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272a] pb-2.5">
-        <div className="text-zinc-400">
+    <div className="space-y-3 p-3.5 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cc-border pb-2.5">
+        <div className="text-cc-secondary">
           Copy your solution prompt for any Chat AI without an API key, or run a configured API reviewer.
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <Button size="sm" variant="secondary" onClick={onOpenChatExport}>
-            <ClipboardCopy className="h-3.5 w-3.5 text-blue-400" />
+            <ClipboardCopy className="h-3.5 w-3.5 text-cc-accent" aria-hidden="true" />
             Copy for Chat AI
           </Button>
           <Button size="sm" variant="outline" onClick={onOpenChatImport}>
-            <FileInput className="h-3.5 w-3.5" />
+            <FileInput className="h-3.5 w-3.5" aria-hidden="true" />
             Import Chat Reply
           </Button>
           {aiConfigured ? (
             <Button size="sm" onClick={onRequestReview} disabled={reviewing}>
-              <Sparkles className="h-3.5 w-3.5" />
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
               {reviewing ? 'Reviewing...' : 'Run API Review'}
             </Button>
           ) : (
@@ -59,23 +60,30 @@ export function AiReviewPanel({
       </div>
 
       {reviewError && (
-        <div className="rounded border border-red-900 bg-red-950/40 p-2.5 text-red-300">
+        <div
+          role="alert"
+          className="rounded border border-cc-danger/50 bg-cc-tint-danger p-2.5 text-cc-danger"
+        >
           {reviewError}
         </div>
       )}
 
       {!latest ? (
-        <div className="py-4 text-zinc-500">
-          Use <span className="font-medium text-zinc-300">Copy for Chat AI</span> to paste your challenge, code, and test results into ChatGPT, Claude, or Gemini — or import a structured JSON reply back here.
+        <div className="py-3 text-cc-muted">
+          Use <span className="font-medium text-cc-heading">Copy for Chat AI</span> to paste your
+          challenge, code, and test results into ChatGPT, Claude, or Gemini, or import a structured
+          JSON reply back here.
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#27272a] bg-[#09090b] p-3">
-            <div>
-              <div className="text-[11px] text-zinc-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-cc-border bg-cc-well p-3">
+            <div className="min-w-0 flex-1">
+              <div className="font-mono text-[11px] text-cc-muted">
                 {latest.provider} / {latest.model} · {new Date(latest.createdAt).toLocaleString()}
               </div>
-              <p className="mt-1 text-zinc-200">{latest.review.summary}</p>
+              <div className="mt-1">
+                <MarkdownBlock content={latest.review.summary} className="md-prose-compact" />
+              </div>
             </div>
             <Badge
               variant={
@@ -93,12 +101,16 @@ export function AiReviewPanel({
 
           {latest.review.strengths.length > 0 && (
             <div>
-              <h4 className="mb-1 font-medium text-emerald-300">Strengths</h4>
-              <ul className="space-y-1 text-zinc-300">
+              <h4 className="mb-1.5 font-display text-sm font-bold text-cc-pass">
+                Strengths
+              </h4>
+              <ul className="space-y-1.5 text-cc-primary">
                 {latest.review.strengths.map((s, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                    <span>{s}</span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cc-pass" aria-hidden="true" />
+                    <span>
+                      <MarkdownInline text={s} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -106,24 +118,29 @@ export function AiReviewPanel({
           )}
 
           {latest.review.issues.length > 0 && (
-            <div className="space-y-1.5">
-              <h4 className="font-medium text-zinc-200">Architectural Issues & Notes</h4>
+            <div className="space-y-2">
+              <h4 className="font-display text-sm font-bold text-cc-heading">
+                Architectural Issues &amp; Notes
+              </h4>
               {latest.review.issues.map((issue, idx) =>
                 typeof issue === 'string' ? (
-                  <div key={idx} className="rounded border border-[#27272a] bg-[#09090b] p-2 text-zinc-300">
-                    {issue}
+                  <div
+                    key={idx}
+                    className="rounded border border-cc-border bg-cc-well p-3 text-cc-primary"
+                  >
+                    <MarkdownInline text={issue} />
                   </div>
                 ) : (
                   <div
                     key={idx}
-                    className="rounded border border-[#27272a] bg-[#09090b] p-2.5 space-y-1"
+                    className="space-y-1.5 rounded border border-cc-border bg-cc-well p-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-1.5 font-medium text-zinc-100">
+                      <span className="flex items-center gap-1.5 font-bold text-cc-heading">
                         {issue.classification === 'definite_problem' ? (
-                          <AlertTriangle className="h-3.5 w-3.5 text-red-400" />
+                          <AlertTriangle className="h-4 w-4 text-cc-danger" aria-hidden="true" />
                         ) : (
-                          <Info className="h-3.5 w-3.5 text-blue-400" />
+                          <Info className="h-4 w-4 text-cc-accent" aria-hidden="true" />
                         )}
                         {issue.title}
                       </span>
@@ -140,8 +157,12 @@ export function AiReviewPanel({
                         <Badge variant="secondary">{issue.severity}</Badge>
                       </div>
                     </div>
-                    <p className="text-zinc-300">{issue.explanation}</p>
-                    <p className="text-[11px] text-zinc-500">Why it matters: {issue.whyItMatters}</p>
+                    <p className="text-cc-primary">
+                      <MarkdownInline text={issue.explanation} />
+                    </p>
+                    <p className="text-xs text-cc-muted">
+                      Why it matters: <MarkdownInline text={issue.whyItMatters} />
+                    </p>
                   </div>
                 ),
               )}
@@ -150,44 +171,60 @@ export function AiReviewPanel({
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {latest.review.improvements.length > 0 && (
-              <div className="rounded border border-[#27272a] bg-[#09090b] p-2.5">
-                <h4 className="mb-1 font-medium text-blue-300">Improvements</h4>
-                <ul className="list-disc space-y-1 pl-4 text-zinc-300">
+              <div className="rounded border border-cc-border bg-cc-well p-3">
+                <h4 className="mb-1.5 font-display text-sm font-bold text-cc-accent">
+                  Improvements
+                </h4>
+                <ul className="list-disc space-y-1 pl-5 text-cc-primary">
                   {latest.review.improvements.map((item, i) => (
-                    <li key={i}>{item}</li>
+                    <li key={i}>
+                      <MarkdownListItem text={item} />
+                    </li>
                   ))}
                 </ul>
               </div>
             )}
 
             {latest.review.conceptualMistakes.length > 0 && (
-              <div className="rounded border border-[#27272a] bg-[#09090b] p-2.5">
-                <h4 className="mb-1 font-medium text-amber-300">Conceptual Mistakes</h4>
-                <ul className="list-disc space-y-1 pl-4 text-zinc-300">
+              <div className="rounded border border-cc-border bg-cc-well p-3">
+                <h4 className="mb-1.5 font-display text-sm font-bold text-cc-warn">
+                  Conceptual Mistakes
+                </h4>
+                <ul className="list-disc space-y-1 pl-5 text-cc-primary">
                   {latest.review.conceptualMistakes.map((item, i) => (
-                    <li key={i}>{item}</li>
+                    <li key={i}>
+                      <MarkdownListItem text={item} />
+                    </li>
                   ))}
                 </ul>
               </div>
             )}
 
             {latest.review.suggestedRefactoring.length > 0 && (
-              <div className="rounded border border-[#27272a] bg-[#09090b] p-2.5">
-                <h4 className="mb-1 font-medium text-zinc-200">Suggested Refactoring</h4>
-                <ul className="list-disc space-y-1 pl-4 text-zinc-300">
+              <div className="rounded border border-cc-border bg-cc-well p-3">
+                <h4 className="mb-1.5 font-display text-sm font-bold text-cc-heading">
+                  Suggested Refactoring
+                </h4>
+                <ul className="list-disc space-y-1 pl-5 text-cc-primary">
                   {latest.review.suggestedRefactoring.map((item, i) => (
-                    <li key={i}>{item}</li>
+                    <li key={i}>
+                      <MarkdownListItem text={item} />
+                    </li>
                   ))}
                 </ul>
               </div>
             )}
 
             {latest.review.learningRecommendations.length > 0 && (
-              <div className="rounded border border-[#27272a] bg-[#09090b] p-2.5">
-                <h4 className="mb-1 font-medium text-zinc-200">Learning Recommendations</h4>
-                <ul className="list-disc space-y-1 pl-4 text-zinc-300">
+              <div className="rounded border border-cc-border bg-cc-well p-3">
+                <h4 className="mb-1.5 font-display text-sm font-bold text-cc-heading">
+                  Learning Recommendations
+                </h4>
+                <ul className="list-disc space-y-1 pl-5 text-cc-primary">
                   {latest.review.learningRecommendations.map((item, i) => (
-                    <li key={i}>{item}</li>
+                    <li key={i}>
+                      <MarkdownListItem text={item} />
+                    </li>
                   ))}
                 </ul>
               </div>

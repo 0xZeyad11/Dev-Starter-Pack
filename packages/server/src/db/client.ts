@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { applyMigrations } from './migrations.js';
 
 export interface DatabaseHandle {
   db: DatabaseSync;
@@ -89,6 +90,8 @@ export function createDatabase(dbPath: string): DatabaseHandle {
   if (!attemptColumns.some((col) => col.name === 'language')) {
     db.exec(`ALTER TABLE attempts ADD COLUMN language TEXT NOT NULL DEFAULT 'typescript';`);
   }
+
+  applyMigrations(db);
 
   return {
     db,

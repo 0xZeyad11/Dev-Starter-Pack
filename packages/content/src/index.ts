@@ -10,3 +10,4 @@ export * from './challenges/creational-challenges.js';
 export * from './challenges/structural-challenges.js';
 export * from './challenges/behavioral-challenges.js';
 export * from './challenges/index.js';
+export * from './system-design/index.js';

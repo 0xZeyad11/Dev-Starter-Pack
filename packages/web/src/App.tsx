@@ -6,6 +6,12 @@ import { PatternDetailPage } from './pages/PatternDetailPage';
 import { PatternsLibraryPage } from './pages/PatternsLibraryPage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { SdDashboardPage } from './pages/sd/SdDashboardPage';
+import { SdLearningMapPage } from './pages/sd/SdLearningMapPage';
+import { SdLessonPage } from './pages/sd/SdLessonPage';
+import { SdReviewPage } from './pages/sd/SdReviewPage';
+import { SdSkillsPage } from './pages/sd/SdSkillsPage';
+import { SdWorldPage } from './pages/sd/SdWorldPage';
 
 export function App() {
   return (
@@ -56,6 +62,56 @@ export function App() {
           element={
             <AppShell>
               <SettingsPage />
+            </AppShell>
+          }
+        />
+
+        {/* System Design Track */}
+        <Route
+          path="/sd"
+          element={
+            <AppShell>
+              <SdDashboardPage />
+            </AppShell>
+          }
+        />
+        <Route
+          path="/sd/map"
+          element={
+            <AppShell>
+              <SdLearningMapPage />
+            </AppShell>
+          }
+        />
+        <Route
+          path="/sd/worlds/:worldId"
+          element={
+            <AppShell>
+              <SdWorldPage />
+            </AppShell>
+          }
+        />
+        <Route
+          path="/sd/lessons/:lessonId"
+          element={
+            <AppShell>
+              <SdLessonPage />
+            </AppShell>
+          }
+        />
+        <Route
+          path="/sd/review"
+          element={
+            <AppShell>
+              <SdReviewPage />
+            </AppShell>
+          }
+        />
+        <Route
+          path="/sd/skills"
+          element={
+            <AppShell>
+              <SdSkillsPage />
             </AppShell>
           }
         />

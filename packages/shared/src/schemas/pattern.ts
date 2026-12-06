@@ -57,6 +57,19 @@ export const PatternReferenceSchema = z.object({
 });
 export type PatternReference = z.infer<typeof PatternReferenceSchema>;
 
+export const PatternTutorialSchema = z.object({
+  scenario: z.string().min(30),
+  mentalModel: z.string().min(20),
+  modernNote: z.string().min(30),
+  distinction: z.string().min(30),
+  walkthrough: z
+    .array(z.object({ title: z.string().min(3), explanation: z.string().min(20) }))
+    .min(3),
+  exercises: z.array(z.string().min(20)).min(2),
+  checks: z.array(z.object({ question: z.string().min(10), answer: z.string().min(20) })).min(3),
+});
+export type PatternTutorial = z.infer<typeof PatternTutorialSchema>;
+
 export const PatternDocumentationSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -80,5 +93,6 @@ export const PatternDocumentationSchema = z.object({
   commonMistakes: z.array(z.string().min(5)).min(2),
   relatedPatterns: z.array(z.string().min(1)).min(1),
   references: z.array(PatternReferenceSchema).min(1),
+  tutorial: PatternTutorialSchema.optional(),
 });
 export type PatternDocumentation = z.infer<typeof PatternDocumentationSchema>;

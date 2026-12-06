@@ -25,6 +25,10 @@ export function buildDockerRunArgs(
   options: DockerRunnerOptions,
 ): { containerName: string; args: string[] } {
   const containerName = `dp-job-${request.jobId.slice(0, 12)}-${request.phase}`;
+  const tmpfsSpec =
+    request.language === 'cpp'
+      ? '--tmpfs=/tmp:rw,nosuid,nodev,exec,size=64m'
+      : '--tmpfs=/tmp:rw,nosuid,nodev,noexec,size=64m';
   const args = [
     'run',
     '--rm',
@@ -39,7 +43,7 @@ export function buildDockerRunArgs(
     `--memory=${options.memory ?? '256m'}`,
     `--memory-swap=${options.memory ?? '256m'}`,
     `--pids-limit=${options.pidsLimit ?? 64}`,
-    '--tmpfs=/tmp:rw,nosuid,size=64m',
+    tmpfsSpec,
     '--mount',
     `type=bind,source=${request.jobDir},target=/workspace,readonly`,
     '-e',

@@ -15,15 +15,24 @@ export class AiConfigurationError extends Error {
 }
 
 export class OpenAiCompatibleProvider implements AiProvider {
-  readonly providerName = 'openai-compatible';
+  readonly providerName: string;
   readonly modelName: string;
   private readonly baseUrl: string;
   private readonly apiKey: string;
+  private readonly headers: Record<string, string>;
 
-  constructor(opts: { baseUrl?: string; model: string; apiKey: string }) {
+  constructor(opts: {
+    baseUrl?: string;
+    model: string;
+    apiKey: string;
+    providerName?: string;
+    headers?: Record<string, string>;
+  }) {
     this.baseUrl = (opts.baseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
+    this.providerName = opts.providerName ?? 'openai-compatible';
     this.modelName = opts.model;
     this.apiKey = opts.apiKey;
+    this.headers = opts.headers ?? {};
   }
 
   async generateReview(systemPrompt: string, userPrompt: string): Promise<string> {
@@ -32,6 +41,7 @@ export class OpenAiCompatibleProvider implements AiProvider {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${this.apiKey}`,
+        ...this.headers,
       },
       body: JSON.stringify({
         model: this.modelName,
@@ -45,7 +55,9 @@ export class OpenAiCompatibleProvider implements AiProvider {
     });
 
     if (!res.ok) {
-      throw new Error(`OpenAI-compatible API error (${res.status}): ${await res.text()}`);
+      const providerLabel =
+        this.providerName === 'openai-compatible' ? 'OpenAI-compatible' : this.providerName;
+      throw new Error(`${providerLabel} API error (${res.status}): ${await res.text()}`);
     }
 
     const data = (await res.json()) as {
@@ -233,6 +245,15 @@ export function createAiProvider(config: StoredAiSettings | null): AiProvider {
         baseUrl: config.baseUrl,
         model: config.model,
         apiKey: config.apiKey,
+      });
+    case 'openrouter':
+      if (!config.apiKey) throw new AiConfigurationError('API key is required for OpenRouter provider.');
+      return new OpenAiCompatibleProvider({
+        baseUrl: config.baseUrl || 'https://openrouter.ai/api/v1',
+        model: config.model,
+        apiKey: config.apiKey,
+        providerName: 'OpenRouter',
+        headers: { 'X-Title': 'CoreCraft' },
       });
     case 'anthropic':
       if (!config.apiKey) throw new AiConfigurationError('API key is required for Anthropic provider.');

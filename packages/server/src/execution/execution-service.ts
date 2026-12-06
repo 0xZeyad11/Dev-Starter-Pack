@@ -100,7 +100,7 @@ export class ExecutionService {
 
     const executionResult: ExecutionResult = {
       language,
-      runnerMode: this.runner.mode,
+      runnerMode: visibleOut.runnerMode,
       runnerError: visibleOut.runnerError,
       compilationSuccess: visibleOut.compilationSuccess,
       compilerDiagnostics: visibleOut.compilerDiagnostics,

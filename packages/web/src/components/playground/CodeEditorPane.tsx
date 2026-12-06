@@ -5,6 +5,7 @@ import { initVimMode, VimMode, type VimAdapterInstance } from 'monaco-vim';
 import type { ChallengeFile } from '@dp/shared';
 import { ensureMonacoConfigured, getModelUri } from '../../lib/monaco';
 import { cn } from '../../lib/utils';
+import { getMonacoThemeForAppTheme, useThemeStore } from '../../stores/theme-store';
 
 ensureMonacoConfigured();
 
@@ -64,6 +65,9 @@ export function CodeEditorPane({
   const vimAdapterRef = useRef<VimAdapterInstance | null>(null);
   const [editorReady, setEditorReady] = useState(false);
 
+  const appTheme = useThemeStore((s) => s.theme);
+  const monacoTheme = getMonacoThemeForAppTheme(appTheme);
+
   const filesRef = useRef(files);
   filesRef.current = files;
   const onSaveDraftRef = useRef(onSaveDraft);
@@ -113,6 +117,11 @@ export function CodeEditorPane({
       }
     }
   }, [files, activeFileObj, editorReady]);
+
+  useEffect(() => {
+    if (!monacoRef.current || !editorReady) return;
+    monacoRef.current.editor.setTheme(monacoTheme);
+  }, [monacoTheme, editorReady]);
 
   // Update cursor & line-number options when Vim preferences change
   useEffect(() => {
@@ -174,7 +183,7 @@ export function CodeEditorPane({
   const handleMount: OnMount = (editor, monaco) => {
     editorRef.current = editor;
     monacoRef.current = monaco;
-    monaco.editor.setTheme('dp-dark');
+    monaco.editor.setTheme(monacoTheme);
 
     for (const file of filesRef.current) {
       const uri = getModelUri(file.path);
@@ -198,9 +207,9 @@ export function CodeEditorPane({
   };
 
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col bg-[#0c0c0f]">
+    <div className="flex h-full min-w-0 flex-1 flex-col bg-cc-well">
       {/* Open File Tabs */}
-      <div className="flex h-8 shrink-0 items-center overflow-x-auto border-b border-[#27272a] bg-[#111113]">
+      <div className="flex h-9 shrink-0 items-center overflow-x-auto border-b border-cc-border bg-cc-surface">
         {files.map((file) => {
           const isActive = file.path === activeFileObj?.path;
           return (
@@ -209,14 +218,14 @@ export function CodeEditorPane({
               type="button"
               onClick={() => onSelectFile(file.path)}
               className={cn(
-                'flex h-full items-center gap-1.5 border-r border-[#27272a] px-3 font-mono text-[11px] whitespace-nowrap cursor-pointer',
+                'flex h-full items-center gap-1.5 border-r border-cc-border px-3 font-mono text-xs whitespace-nowrap',
                 isActive
-                  ? 'bg-[#0c0c0f] text-zinc-100 border-t-2 border-t-blue-500'
-                  : 'text-zinc-400 hover:bg-[#18181b] hover:text-zinc-200',
+                  ? 'bg-cc-well text-cc-heading border-t-2 border-t-cc-accent'
+                  : 'text-cc-secondary hover:bg-cc-elevated hover:text-cc-heading',
               )}
             >
               <span>{file.path.replace(/^src\//, '')}</span>
-              {file.readOnly && <span className="text-[9px] text-zinc-500">(ro)</span>}
+              {file.readOnly && <span className="text-[10px] text-cc-muted">(ro)</span>}
             </button>
           );
         })}
@@ -226,7 +235,7 @@ export function CodeEditorPane({
       <div className="flex-1 overflow-hidden">
         <Editor
           height="100%"
-          theme="dp-dark"
+          theme={monacoTheme}
           defaultLanguage={activeLanguage}
           language={activeLanguage}
           onMount={handleMount}
@@ -237,8 +246,8 @@ export function CodeEditorPane({
           }}
           options={{
             minimap: { enabled: false },
-            fontSize: 13,
-            lineHeight: 20,
+            fontSize: 14,
+            lineHeight: 22,
             tabSize: 2,
             automaticLayout: true,
             scrollBeyondLastLine: false,
@@ -252,12 +261,12 @@ export function CodeEditorPane({
 
       {/* Vim Status Bar */}
       {vimMode && (
-        <div className="flex h-6 shrink-0 items-center justify-between border-t border-[#27272a] bg-[#111113] px-3 font-mono text-[11px]">
+        <div className="flex h-6 shrink-0 items-center justify-between border-t border-cc-border bg-cc-surface px-3 font-mono text-[11px]">
           <div
             ref={statusBarRef}
-            className="flex items-center gap-2 text-zinc-200 [&>input]:bg-transparent [&>input]:text-zinc-100 [&>input]:outline-none"
+            className="flex items-center gap-2 text-cc-heading [&>input]:bg-transparent [&>input]:text-cc-heading"
           />
-          <span className="text-[10px] text-zinc-500">VIM · :w save draft</span>
+          <span className="text-[10px] text-cc-muted">VIM / :w save draft</span>
         </div>
       )}
     </div>

@@ -1,4 +1,4 @@
-# Design Patterns Playground (`PatternForge`)
+# CoreCraft — Design Patterns & System Design Studio
 
 A local-first, LeetCode-style interactive software engineering learning platform for mastering software design patterns in **TypeScript** and **C++20** through deterministic automated tests, static/AST architectural validation, and optional AI architectural critique.
 
@@ -8,7 +8,7 @@ A local-first, LeetCode-style interactive software engineering learning platform
 - **Three independent evaluation layers:**
   1. **Behavioral Correctness**: Deterministic visible and hidden Vitest suites (TypeScript) and `dp_test.hpp` / `g++ -std=c++20` suites (C++20) executed in an isolated environment.
   2. **Architectural Validation**: TypeScript Compiler API (`ts.createProgram`) AST analysis and C++ header/class static analysis (`cpp-analyzer.ts`) verifying abstraction boundaries, virtual destructors, decoupling, and pattern structure—without rejecting valid alternative implementations.
-  3. **Optional AI Architectural Review**: Provider-independent structured JSON critique (Ollama local, OpenAI-compatible, Anthropic, Gemini) constrained by deterministic test guardrails.
+  3. **Optional AI Architectural Review**: Provider-independent structured JSON critique (Ollama local, OpenAI-compatible, OpenRouter, Anthropic, Gemini) constrained by deterministic test guardrails.
 - **100% Local-First**: Runs offline without any AI API key. Uses Node's built-in `node:sqlite` (`DatabaseSync`), local Monaco Editor + TypeScript workers, and local Docker container isolation.
 
 ## Implemented Curriculum & Features

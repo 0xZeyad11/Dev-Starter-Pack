@@ -27,6 +27,7 @@ export type AiReviewResponse = z.infer<typeof AiReviewResponseSchema>;
 
 export const AiProviderTypeSchema = z.enum([
   'openai-compatible',
+  'openrouter',
   'anthropic',
   'gemini',
   'ollama',
